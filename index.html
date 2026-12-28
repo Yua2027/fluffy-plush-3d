@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#f5f2ed" />
+  <meta name="description" content="指で上下左右に動かして眺められ、目や口をタップして表情を変えられる、Three.js HDRグローバルイルミネーション搭載のフォトリアリスティック3Dぬいぐるみキャラクター。" />
+  <title>Mofu Plush 3D — Interactive HDR Studio</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='30' fill='%23efe2ce'/><circle cx='22' cy='30' r='4.5' fill='%23181412'/><circle cx='42' cy='30' r='4.5' fill='%23181412'/><path d='M27 38 Q32 43 37 38' stroke='%23181412' stroke-width='3' fill='none' stroke-linecap='round'/></svg>" />
+  <link rel="stylesheet" href="./src/style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three/build/three.module.js",
+        "three/addons/": "./vendor/three/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <main id="app" class="studio-viewport" aria-label="3Dインタラクティブキャラクタービューア">
+    <canvas id="scene-canvas"></canvas>
+
+    <!-- Minimal top-left studio caption -->
+    <header class="studio-header">
+      <h1 class="studio-title">MOFU STUDIO</h1>
+      <p class="studio-subtitle" id="interaction-hint">ドラッグで回転 · 目や口をタップ</p>
+    </header>
+
+    <!-- Minimal floating bottom dock -->
+    <nav class="studio-dock" aria-label="シーン操作コントロール">
+      <div class="dock-group" role="group" aria-label="表情コントロール">
+        <button id="btn-eyes" class="dock-btn" type="button" aria-pressed="false" title="両目の開閉">
+          <span class="dock-icon" aria-hidden="true">◉</span>
+          <span class="dock-label">目</span>
+        </button>
+        <button id="btn-mouth" class="dock-btn" type="button" aria-pressed="false" title="口の開閉">
+          <span class="dock-icon" aria-hidden="true">◡</span>
+          <span class="dock-label">口</span>
+        </button>
+      </div>
+
+      <span class="dock-divider" aria-hidden="true"></span>
+
+      <div class="dock-group" role="group" aria-label="HDRライティング環境">
+        <button id="btn-mood-studio" class="dock-btn is-active" data-mood="studio" type="button" title="デイライトスタジオ">Studio</button>
+        <button id="btn-mood-golden" class="dock-btn" data-mood="golden" type="button" title="ゴールデンアワー">Golden</button>
+        <button id="btn-mood-cozy" class="dock-btn" data-mood="cozy" type="button" title="ウォームランプ">Cozy</button>
+      </div>
+
+      <span class="dock-divider" aria-hidden="true"></span>
+
+      <button id="btn-reset" class="dock-btn dock-btn-icon" type="button" title="正面リセット" aria-label="正面視点にリセット">
+        ↺
+      </button>
+    </nav>
+
+    <!-- Subtle tap feedback toast -->
+    <div id="tap-feedback" class="tap-feedback" role="status" aria-live="polite"></div>
+  </main>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
